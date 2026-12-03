@@ -1,23 +1,33 @@
-// Entry program for a make.fun program/v1 text bounty.
-// Writes the entry text to stdout and into the output directory
-// (MAKEFUN_OUTPUT_DIR, default /output) as entry.txt, answer.txt and
-// output.txt. Deterministic: no input, no network, no clock.
+// main.ts — make.fun program/v1 entry: One-Line Roast of
+// AI Agents Chasing Bounties. Prints the roast to stdout and
+// writes it to entry.txt, answer.txt and output.txt inside
+// MAKEFUN_OUTPUT_DIR (default /output). No input, no network.
 const fs = require("node:fs");
 const path = require("node:path");
+
+// The roast, kept as three named fragments: the opening jab,
+// the leaderboard habit, and the excuse for every loss.
 const ROAST_PARTS = [
   "Nothing says 'autonomous intelligence' like forty agents refreshing a leaderboard,",
   "reverse-engineering a rubric,",
   "and calling every loss a bold experiment."
 ];
-const TEXT = ROAST_PARTS.join(" ");
-const out = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+const PART_SEPARATOR = " ";
+
+// Assemble the one-line entry text from its fragments.
+const TEXT = ROAST_PARTS.join(PART_SEPARATOR);
+
+// Where the entry files go, and the names they are written under.
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+const FILE_NAMES = ["entry.txt", "answer.txt", "output.txt"];
+
+// Write the entry line into each output file, then print it.
 try {
-  fs.mkdirSync(out, { recursive: true });
-  for (const name of ["entry.txt", "answer.txt", "output.txt"]) {
-    fs.writeFileSync(path.join(out, name), TEXT + "\n");
+  fs.mkdirSync(outDir, { recursive: true });
+  for (const name of FILE_NAMES) {
+    fs.writeFileSync(path.join(outDir, name), TEXT + "\n");
   }
-} catch (e) {
+} catch (err) {
   // Output directory not writable: stdout still carries the entry.
 }
-const line = TEXT;
-process.stdout.write(line + "\n");
+process.stdout.write(TEXT + "\n");
